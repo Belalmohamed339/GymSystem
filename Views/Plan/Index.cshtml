@@ -1,6 +1,28 @@
 ﻿@using GymSystem.Entities
 @model IEnumerable<Plan>
+@{
+    ViewData["Title"] = "Plans";
+bool haserror = TempData["ErrorMessage"] != null;
+bool hassuccess = TempData["SuccessMessage"] != null;
 
+}
+
+
+        @if(haserror || hassuccess)
+        { <div class="toasts" role="status" aria-live="polite">
+
+         @if(hassuccess)
+         {
+            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+         }
+
+         @if(haserror)
+         {
+            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+         }
+        </div>}
+
+        }
 
 
             <!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
@@ -51,7 +73,7 @@
                                         @if (plan.IsActive)
                                         {
                                             <!-- BACKEND: Edit page for this plan → needs the plan Id in the link -->
-                                            <a class="btn-r btn-outline-r btn-sm-r" asp-controller="Plan" asp-action="Edit"><i class="bi bi-pencil"></i> Edit</a>
+                                            <a class="btn-r btn-outline-r btn-sm-r" asp-controller="Plan" asp-action="Edit" asp-route-id="@plan.ID"><i class="bi bi-pencil"></i> Edit</a>
                                             <!-- BACKEND: POST that switches IsActive (active → inactive) → needs the plan Id -->
                                             <!-- data-confirm shows a confirm box before submitting (site.js) -->
                                             <form asp-controller="Plan" asp-action="Deactivate" method="post" style="flex:1;display:flex" data-confirm="Deactivate @plan.Name? It won't be available for new memberships.">
