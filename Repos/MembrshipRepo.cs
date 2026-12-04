@@ -1,5 +1,6 @@
 ﻿using GymSystem.Context;
-using GymSystem.Entities;
+using GymSystem.Models.Entities;
+using GymSystem.Repos.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 

@@ -1,4 +1,4 @@
-﻿namespace GymSystem.Entities
+﻿namespace GymSystem.Models.Entities
 {
     public class Member : Gymuser
 

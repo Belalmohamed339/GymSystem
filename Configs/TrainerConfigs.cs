@@ -1,4 +1,4 @@
-﻿using GymSystem.Entities;
+﻿using GymSystem.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

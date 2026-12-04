@@ -1,7 +1,7 @@
-﻿using GymSystem.Entities;
+﻿using GymSystem.Models.Entities;
 using System.Linq.Expressions;
 
-namespace GymSystem.Repos
+namespace GymSystem.Repos.Interfaces
 {
     public interface Imembershiprepo
     {

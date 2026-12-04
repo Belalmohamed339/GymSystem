@@ -1,4 +1,4 @@
-﻿namespace GymSystem.Entities.Enums
+﻿namespace GymSystem.Models.Entities.Enums
 {
     
     public enum Specialties

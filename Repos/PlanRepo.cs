@@ -1,5 +1,6 @@
 ﻿using GymSystem.Context;
-using GymSystem.Entities;
+using GymSystem.Models.Entities;
+using GymSystem.Repos.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymSystem.Repos
@@ -22,6 +23,22 @@ namespace GymSystem.Repos
         {
             return await _context.Plans.FindAsync([id], ct);
 
+        }
+
+        public async Task<int> UpdatePlanAsync( CancellationToken ct = default)
+        {
+            try {
+
+                return await _context.SaveChangesAsync(ct);
+
+
+            }
+            
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.ToString());
+                return 0;
+            }
         }
     }
 }

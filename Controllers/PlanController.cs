@@ -1,5 +1,8 @@
 ﻿using GymSystem.Context;
+using GymSystem.Models.Entities;
+using GymSystem.Models.ViewModels;
 using GymSystem.Repos;
+using GymSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,17 +13,16 @@ namespace GymSystem.Controllers
     public class PlanController : Controller
        
     {
-        private IPlanRepo _planRepo;
-        private Imembershiprepo _membershipRepo;
-        public PlanController(IPlanRepo planRepo, Imembershiprepo membershipRepo)
+        public IPlanService _PlanService { get; }
+
+        public PlanController(IPlanService planService)
         {
-            _planRepo = planRepo;
-            _membershipRepo = membershipRepo;
+            _PlanService = planService;
         }
         
         public async Task<IActionResult> Index()
         {
-            var plans = await _planRepo.GetAllPlans();
+            var plans = await _PlanService.GetAllPlans();
             return View(plans);
         }
 
@@ -32,27 +34,55 @@ namespace GymSystem.Controllers
                 TempData["ErrorMessage"] = "Can't Edit this plan.";
                 return RedirectToAction(nameof(Index));
             }
-            var plan = await _planRepo.GetPlanById(id,ct);
-            if (plan == null)
+            var planViewModel = await _PlanService.GetPlanById(id, ct);
+            if (planViewModel == null)
             {
                 TempData["ErrorMessage"] = "Can't Edit this plan.";
                 return RedirectToAction(nameof(Index));
             }
-            if(plan.IsActive == false)
+            return View(planViewModel);
+
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Edit([FromRoute] int id,  UpdatePlanViewModel plan, CancellationToken ct = default)
+        {
+           
+            if (!ModelState.IsValid)
             {
-                TempData["ErrorMessage"] = "Can't Edit this plan.";
+                return View(plan);
+            }
+            
+           var PlanResults= await _PlanService.UpdatePlan(id,plan,ct);
+            if(PlanResults == false)
+            {
+                ModelState.AddModelError(string.Empty, "Failed to update the plan.");
                 return RedirectToAction(nameof(Index));
             }
-            bool hasMembership = await _membershipRepo.anyasync(m => m.planId == id&&m.EndDate > DateTime.Now, ct);
-            if (hasMembership)
+            else
             {
-                TempData["ErrorMessage"] = "Can't Edit this plan.";
+                TempData["SuccessMessage"] = "Plan updated successfully.";
                 return RedirectToAction(nameof(Index));
             }
-            return View(plan);
+
 
         }
         #endregion
+
+
+        [HttpPost]
+        public async Task<IActionResult> ToggleStatus([FromRoute] int id, CancellationToken ct = default)
+        { 
+            var result = await _PlanService.TogglePlanStatus(id, ct);
+            if (!result)
+            {
+                TempData["ErrorMessage"] = "Failed to toggle plan status. It may have active memberships.";
+                return RedirectToAction(nameof(Index));
+            }
+            TempData["SuccessMessage"] = "Plan status toggled successfully.";
+            return RedirectToAction(nameof(Index));
+        }
 
     }
 }

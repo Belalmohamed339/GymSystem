@@ -1,6 +1,6 @@
-﻿using GymSystem.Entities.Enums;
+﻿using GymSystem.Models.Entities.Enums;
 
-namespace GymSystem.Entities
+namespace GymSystem.Models.Entities
 {
     public abstract class Gymuser :BaseEntity
     {
