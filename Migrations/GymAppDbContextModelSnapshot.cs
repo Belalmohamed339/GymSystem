@@ -23,7 +23,7 @@ namespace GymSystem.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("GymSystem.Entities.Member", b =>
+            modelBuilder.Entity("GymSystem.Models.Entities.Member", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -63,7 +63,7 @@ namespace GymSystem.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.ComplexProperty<Dictionary<string, object>>("address", "GymSystem.Entities.Member.address#Address", b1 =>
+                    b.ComplexProperty<Dictionary<string, object>>("address", "GymSystem.Models.Entities.Member.address#Address", b1 =>
                         {
                             b1.IsRequired();
 
@@ -95,7 +95,7 @@ namespace GymSystem.Migrations
                         });
                 });
 
-            modelBuilder.Entity("GymSystem.Entities.Membership", b =>
+            modelBuilder.Entity("GymSystem.Models.Entities.Membership", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -132,7 +132,7 @@ namespace GymSystem.Migrations
                     b.ToTable("Memberships");
                 });
 
-            modelBuilder.Entity("GymSystem.Entities.Plan", b =>
+            modelBuilder.Entity("GymSystem.Models.Entities.Plan", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -160,6 +160,7 @@ namespace GymSystem.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -173,7 +174,7 @@ namespace GymSystem.Migrations
                         });
                 });
 
-            modelBuilder.Entity("GymSystem.Entities.Session", b =>
+            modelBuilder.Entity("GymSystem.Models.Entities.Session", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -217,7 +218,7 @@ namespace GymSystem.Migrations
                         });
                 });
 
-            modelBuilder.Entity("GymSystem.Entities.Trainer", b =>
+            modelBuilder.Entity("GymSystem.Models.Entities.Trainer", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -258,7 +259,10 @@ namespace GymSystem.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.ComplexProperty<Dictionary<string, object>>("address", "GymSystem.Entities.Trainer.address#Address", b1 =>
+                    b.Property<int>("specialties")
+                        .HasColumnType("int");
+
+                    b.ComplexProperty<Dictionary<string, object>>("address", "GymSystem.Models.Entities.Trainer.address#Address", b1 =>
                         {
                             b1.IsRequired();
 
@@ -292,15 +296,15 @@ namespace GymSystem.Migrations
                         });
                 });
 
-            modelBuilder.Entity("GymSystem.Entities.Membership", b =>
+            modelBuilder.Entity("GymSystem.Models.Entities.Membership", b =>
                 {
-                    b.HasOne("GymSystem.Entities.Member", "member")
+                    b.HasOne("GymSystem.Models.Entities.Member", "member")
                         .WithMany("membersubscriptions")
                         .HasForeignKey("memberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GymSystem.Entities.Plan", "plan")
+                    b.HasOne("GymSystem.Models.Entities.Plan", "plan")
                         .WithMany("Memberships")
                         .HasForeignKey("planId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -311,9 +315,9 @@ namespace GymSystem.Migrations
                     b.Navigation("plan");
                 });
 
-            modelBuilder.Entity("GymSystem.Entities.Session", b =>
+            modelBuilder.Entity("GymSystem.Models.Entities.Session", b =>
                 {
-                    b.HasOne("GymSystem.Entities.Trainer", "Trainer")
+                    b.HasOne("GymSystem.Models.Entities.Trainer", "Trainer")
                         .WithMany("Sessions")
                         .HasForeignKey("TrainerID")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -322,17 +326,17 @@ namespace GymSystem.Migrations
                     b.Navigation("Trainer");
                 });
 
-            modelBuilder.Entity("GymSystem.Entities.Member", b =>
+            modelBuilder.Entity("GymSystem.Models.Entities.Member", b =>
                 {
                     b.Navigation("membersubscriptions");
                 });
 
-            modelBuilder.Entity("GymSystem.Entities.Plan", b =>
+            modelBuilder.Entity("GymSystem.Models.Entities.Plan", b =>
                 {
                     b.Navigation("Memberships");
                 });
 
-            modelBuilder.Entity("GymSystem.Entities.Trainer", b =>
+            modelBuilder.Entity("GymSystem.Models.Entities.Trainer", b =>
                 {
                     b.Navigation("Sessions");
                 });

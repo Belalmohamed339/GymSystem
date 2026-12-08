@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GymSystem.Controllers
 {
-    public class Member : Controller
+    public class MemberController : Controller
     {
         private readonly IMemberService _memberService;
 
-        public Member(IMemberService memberService)
+        public MemberController(IMemberService memberService)
         {
             _memberService = memberService;
         }

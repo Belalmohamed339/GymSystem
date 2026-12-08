@@ -19,15 +19,26 @@ namespace GymSystem
             {
                 o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
             });
-            builder.Services.AddScoped<IPlanRepo, PlanRepo>();
+
             builder.Services.AddDbContext<GymAppDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile<EntityMapper>();
+            });
+
+            #region ServicesInjection
+            builder.Services.AddScoped<IPlanRepo, PlanRepo>();
             builder.Services.AddScoped<Imembershiprepo, MembrshipRepo>();
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberRepo, MemberRepo>();
-            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<IMemberService, MemberService>(); 
+            builder.Services.AddScoped<ITrainerRepo, TrainerRepo>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+            #endregion
 
             var app = builder.Build();
 
