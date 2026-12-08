@@ -25,6 +25,19 @@ namespace GymSystem
     .ForPath(dest => dest.address.Street, opt => opt.MapFrom(src => src.street))
     .ForPath(dest => dest.address.City, opt => opt.MapFrom(src => src.City));
 
+
+            CreateMap<TrainerCreateViewModel, Trainer>()
+     .ForMember(dest => dest.DOB, opt => opt.MapFrom(src => src.DateOfBirth))
+     .ForMember(dest => dest.address, opt => opt.MapFrom(src => new Address
+     {
+         City = src.City,
+         Street = src.street,
+         BuildingNo = src.BuildingNo
+     }));
+
+            CreateMap<Trainer, TrainerDeleteViewModel>();
+                
+
         }
 
     }

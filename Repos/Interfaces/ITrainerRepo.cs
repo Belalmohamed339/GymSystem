@@ -17,6 +17,12 @@ namespace GymSystem.Repos.Interfaces
         //anyasync
         public Task<bool> anyasync(Expression<Func<Trainer, bool>> predicate, CancellationToken ct = default);
 
+        //Add trainer
+        public Task<int> AddTrainer(Trainer trainer, CancellationToken ct = default);
+
+        //Delete trainer
+        public Task<int> DeleteTrainer(int id , CancellationToken ct = default);
+
 
     }
 }

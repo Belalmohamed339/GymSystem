@@ -15,5 +15,14 @@ namespace GymSystem.Services.Interfaces
 
         //Get trainer for edit
         Task<TrainerEditViewModel?> GetTrainerForEdit(int id, CancellationToken ct = default);
+
+        //Add trainer
+        Task<bool> AddTrainer(TrainerCreateViewModel viewModel, CancellationToken ct = default);
+
+        //Delete trainer
+
+        Task<TrainerDeleteViewModel> GettrainerfordeletebyID(int id, CancellationToken ct = default);
+        Task<bool> DeleteTrainer(int id, CancellationToken ct = default);
+
     }
 }

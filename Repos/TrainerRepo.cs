@@ -15,10 +15,35 @@ namespace GymSystem.Repos
             _context = context;
         }
 
+        public async Task<int> AddTrainer(Trainer trainer, CancellationToken ct = default)
+        {
+           var addedtrainer= await _context.Trainers.AddAsync(trainer, ct);
+            
+            return await _context.SaveChangesAsync(ct);
+        }
+
         public async Task<bool> anyasync(Expression<Func<Trainer, bool>> predicate, CancellationToken ct = default)
         {
             return await _context.Trainers.AnyAsync(predicate, ct);
         }
+
+        public async Task<int> DeleteTrainer(int id , CancellationToken ct = default)
+        {
+            try {
+                int deletedRows = await _context.Trainers
+                 .Where(t => t.ID == id)
+                 .ExecuteDeleteAsync(ct);
+                return deletedRows;
+
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error deleting trainer: {ex.Message}");
+                return 0;
+            }
+        }
+
         public async Task<IEnumerable<Trainer>>GetAllTrainers(CancellationToken ct=default)
         {
             try

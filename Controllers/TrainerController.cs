@@ -69,7 +69,48 @@ namespace GymSystem.Controllers
             return View();
         }
 
+        [HttpPost]
+        public async Task<IActionResult> Create(TrainerCreateViewModel viewModel, CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(viewModel);
+            }
+            var result = await _trainerService.AddTrainer(viewModel, ct);
+            if (result == false)
+            {
+                ModelState.AddModelError(string.Empty, "Failed to add trainer. Please check the details and try again.");
+                return View(viewModel);
+            }
+            return RedirectToAction(nameof(Index));
+        }
         #endregion
+
+        [HttpGet]
+        public async Task<IActionResult> Delete([FromRoute] int id)
+        {
+            var trainer = await _trainerService.GettrainerfordeletebyID(id);
+            if (trainer == null)
+            {
+                ViewData["ErrorMessage"] = $"Trainer with ID {id} not found.";
+                return RedirectToAction(nameof(Index));
+            }
+            
+            return View(trainer);
+        }
+
+        [HttpPost]
+
+        public async Task<IActionResult> DeleteConfirmed([FromRoute] int id, CancellationToken ct = default)
+        {
+            var result = await _trainerService.DeleteTrainer(id, ct);
+            if (!result)
+            {
+                ViewData["ErrorMessage"] = $"Failed to delete trainer with ID {id}. It may have associated sessions.";
+                return RedirectToAction(nameof(Delete), new { id });
+            }
+            return RedirectToAction(nameof(Index));
+        }
 
     }
 }
