@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using GymSystem.Models.Entities;
-using GymSystem.Models.ViewModels;
+using GymSystem.Models.ViewModels.TrainerViewModel;
 using GymSystem.Repos.Interfaces;
 using GymSystem.Services.Interfaces;
 

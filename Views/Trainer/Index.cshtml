@@ -1,4 +1,5 @@
-﻿@model IEnumerable<TrainerIndexViewModel>
+﻿@using GymSystem.Models.ViewModels.TrainerViewModel
+@model IEnumerable<TrainerIndexViewModel>
 @{
     ViewData["Title"] = "Trainers";
     bool haserror = TempData["ErrorMessage"] != null;

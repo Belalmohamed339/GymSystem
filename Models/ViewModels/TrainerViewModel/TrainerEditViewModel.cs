@@ -1,6 +1,6 @@
 ﻿using GymSystem.Models.Entities.Enums;
 
-namespace GymSystem.Models.ViewModels
+namespace GymSystem.Models.ViewModels.TrainerViewModel
 {
     public class TrainerEditViewModel
     {

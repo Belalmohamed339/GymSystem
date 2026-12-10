@@ -1,4 +1,4 @@
-﻿using GymSystem.Models.ViewModels;
+﻿using GymSystem.Models.ViewModels.TrainerViewModel;
 
 namespace GymSystem.Services.Interfaces
 {

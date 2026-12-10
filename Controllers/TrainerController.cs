@@ -1,4 +1,4 @@
-﻿using GymSystem.Models.ViewModels;
+﻿using GymSystem.Models.ViewModels.TrainerViewModel;
 using GymSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 

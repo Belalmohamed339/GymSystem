@@ -38,6 +38,8 @@ namespace GymSystem
             builder.Services.AddScoped<IMemberService, MemberService>(); 
             builder.Services.AddScoped<ITrainerRepo, TrainerRepo>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<ISessionRepo, SessionRepo>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
             #endregion
 
             var app = builder.Build();

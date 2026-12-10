@@ -1,7 +1,7 @@
 ﻿using GymSystem.Models.Entities.Enums;
 using System.ComponentModel.DataAnnotations;
 
-namespace GymSystem.Models.ViewModels
+namespace GymSystem.Models.ViewModels.TrainerViewModel
 {
     public class TrainerCreateViewModel
     {

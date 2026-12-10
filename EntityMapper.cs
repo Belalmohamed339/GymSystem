@@ -2,7 +2,8 @@
 
 using AutoMapper;
 using GymSystem.Models.Entities;
-using GymSystem.Models.ViewModels;
+using GymSystem.Models.ViewModels.SessionViewModel;
+using GymSystem.Models.ViewModels.TrainerViewModel;
 
 namespace GymSystem
 {
@@ -11,9 +12,16 @@ namespace GymSystem
 
         public EntityMapper()
         {
+            TrainerMapping();
+            SessionMapping();
+
+        }
+
+        private void TrainerMapping()
+        {
             CreateMap<Trainer, TrainerIndexViewModel>().ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.address.ToString()));
             CreateMap<Trainer, TrainerDetailsViewModel>().ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.address.ToString()))
-                .ForMember(dest=>dest.HireDate, opt => opt.MapFrom(src => src.HireDate.ToString("dd MMM yyyy")));
+                .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => src.HireDate.ToString("dd MMM yyyy")));
 
 
             CreateMap<Trainer, TrainerEditViewModel>()
@@ -36,9 +44,13 @@ namespace GymSystem
      }));
 
             CreateMap<Trainer, TrainerDeleteViewModel>();
-                
-
         }
 
+        private void SessionMapping()
+        {
+            CreateMap<Session, SessionIndexViewModel>();
+            CreateMap<Session, SessionDetailsViewModel>();
+                
+        }
     }
 }
